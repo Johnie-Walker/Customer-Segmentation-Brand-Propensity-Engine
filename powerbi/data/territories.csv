@@ -1,0 +1,25 @@
+territory_id,territory,region,country,latitude,longitude
+T01,London North,London,United Kingdom,51.757,-0.128
+T02,London South,London,United Kingdom,51.257,-0.128
+T03,South East England North,South East England,United Kingdom,51.55,-0.8
+T04,South East England South,South East England,United Kingdom,51.05,-0.8
+T05,South West England North,South West England,United Kingdom,51.15,-3.5
+T06,South West England South,South West England,United Kingdom,50.65,-3.5
+T07,East of England North,East of England,United Kingdom,52.45,0.5
+T08,East of England South,East of England,United Kingdom,51.95,0.5
+T09,West Midlands North,West Midlands,United Kingdom,52.73,-2.0
+T10,West Midlands South,West Midlands,United Kingdom,52.23,-2.0
+T11,East Midlands North,East Midlands,United Kingdom,53.08,-1.0
+T12,East Midlands South,East Midlands,United Kingdom,52.58,-1.0
+T13,Yorkshire and the Humber North,Yorkshire and the Humber,United Kingdom,54.05,-1.3
+T14,Yorkshire and the Humber South,Yorkshire and the Humber,United Kingdom,53.55,-1.3
+T15,North West England North,North West England,United Kingdom,54.05,-2.6
+T16,North West England South,North West England,United Kingdom,53.55,-2.6
+T17,North East England North,North East England,United Kingdom,55.15,-1.6
+T18,North East England South,North East England,United Kingdom,54.65,-1.6
+T19,Scotland North,Scotland,United Kingdom,56.75,-4.2
+T20,Scotland South,Scotland,United Kingdom,56.25,-4.2
+T21,Wales North,Wales,United Kingdom,52.55,-3.7
+T22,Wales South,Wales,United Kingdom,52.05,-3.7
+T23,Northern Ireland North,Northern Ireland,United Kingdom,54.85,-6.7
+T24,Northern Ireland South,Northern Ireland,United Kingdom,54.35,-6.7

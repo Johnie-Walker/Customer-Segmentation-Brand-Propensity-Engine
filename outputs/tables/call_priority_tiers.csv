@@ -1,0 +1,5 @@
+call_priority,prescribers,avg_propensity,net_sales_gbp,current_calls,recommended_calls,share_of_sales,share_of_calls_now,share_of_calls_plan
+Tier 1,876,0.464,5000344.51,6772,16644,0.33,0.184,0.46
+Tier 2,1229,0.339,5071152.2,8723,11061,0.335,0.237,0.306
+Tier 3,1153,0.219,3065010.5,7210,5765,0.202,0.196,0.159
+Tier 4,2721,0.111,2021397.87,14039,2721,0.133,0.382,0.075

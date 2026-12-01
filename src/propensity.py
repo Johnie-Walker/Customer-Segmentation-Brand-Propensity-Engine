@@ -208,6 +208,7 @@ def shap_outputs(xgb, X_test, scores_test, y_test):
     sv = explainer(Xp)
 
     ps.plt.figure()
+    np.random.seed(SEED)  # summary_plot shuffles point order with the global RNG
     shap.summary_plot(sv.values, Xp, show=False, plot_size=(9, 5.5))
     ps.plt.title("SHAP summary: what drives switching propensity (XGBoost, test set)", loc="left")
     ps.save(ps.plt.gcf(), FIGURES / "10_shap_summary.png")
