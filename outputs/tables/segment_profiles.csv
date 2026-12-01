@@ -1,0 +1,5 @@
+segment_name,prescribers,share_of_prescribers,rx_volume,brand_share,generic_share,premium_class_share,new_rx_share,unique_patients,product_breadth,specialist_flag,active_months,volume_trend,brand_share_trend,avg_days_supply,net_sales_gbp_per_prescriber,switch_rate
+Early adopters,1044,0.175,69.806,0.221,0.312,0.582,0.33,27.469,6.083,0.378,8.529,-0.128,0.034,44.946,3631.112,0.526
+Mainstream high-volume,1701,0.284,112.626,0.164,0.501,0.349,0.14,40.018,6.156,0.242,8.784,-0.134,0.012,58.014,5035.222,0.243
+Price / generic-sensitive,2114,0.354,56.851,0.032,0.825,0.115,0.199,20.552,4.883,0.141,8.494,-0.114,0.003,62.707,1227.167,0.104
+Low-volume occasional,1120,0.187,8.609,0.062,0.752,0.169,0.243,4.347,2.73,0.098,4.02,-0.087,0.01,49.088,185.609,0.158

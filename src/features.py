@@ -111,10 +111,21 @@ def build_features(tx, prescribers):
     return f
 
 
+BINARY_FEATURES = ["specialist_flag"]
+
+
 def scale(f):
+    """StandardScaler on continuous features; binary flags stay 0/1.
+
+    A z-scored flag with 20% prevalence spans ~2.5 SD (-0.5 to +2.0), so K-Means
+    splits the data on it alone (all specialists in one cluster). Keeping it 0/1
+    gives it the weight of roughly one SD, comparable to the continuous features.
+    """
     X = f[FEATURES]
-    std = StandardScaler().fit(X)
-    X_std = pd.DataFrame(std.transform(X), columns=FEATURES, index=f["prescriber_id"])
+    cont = [c for c in FEATURES if c not in BINARY_FEATURES]
+    X_std = X.copy().astype(float)
+    X_std[cont] = StandardScaler().fit_transform(X[cont])
+    X_std.index = f["prescriber_id"]
     # MinMax kept for comparison: it maps to [0, 1] but is driven by outliers.
     X_mm = pd.DataFrame(MinMaxScaler().fit_transform(X), columns=FEATURES, index=f["prescriber_id"])
     return X_std, X_mm
@@ -153,7 +164,9 @@ def main():
     print(f"switch rate (uplift >= {SWITCH_UPLIFT_PP:.0%} pts): {f.loc[elig, 'switched'].mean():.1%}")
     print(f"skew rx_volume {f['rx_volume'].skew():.2f} -> log {f['rx_volume_log'].skew():.2f}")
     print("\n" + summary.to_string())
-    print(f"\nscaled check: mean ~0 {X_std.mean().abs().max():.1e}, sd ~1 {X_std.std(ddof=0).mean():.3f}")
+    cont = [c for c in FEATURES if c not in BINARY_FEATURES]
+    print(f"\nscaled check (continuous): max |mean| {X_std[cont].mean().abs().max():.1e}, "
+          f"mean sd {X_std[cont].std(ddof=0).mean():.3f}; binary kept 0/1: {BINARY_FEATURES}")
 
 
 if __name__ == "__main__":
