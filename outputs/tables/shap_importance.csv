@@ -1,0 +1,13 @@
+feature,mean_abs_shap,direction
+premium_class_share,0.4044,higher -> more likely
+brand_share,0.3926,higher -> more likely
+generic_share,0.1609,higher -> less likely
+new_rx_share,0.1571,higher -> more likely
+rx_volume_log,0.13,higher -> less likely
+avg_days_supply,0.1274,higher -> less likely
+specialist_flag,0.1251,higher -> more likely
+brand_share_trend,0.1131,higher -> more likely
+patients_log,0.0575,higher -> less likely
+volume_trend,0.0426,higher -> less likely
+active_months,0.0058,higher -> more likely
+product_breadth,0.0051,higher -> more likely

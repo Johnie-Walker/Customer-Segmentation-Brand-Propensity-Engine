@@ -1,0 +1,4 @@
+model,roc_auc,pr_auc,threshold,precision,recall,f1,top_decile_lift
+Logistic regression,0.769,0.512,0.26,0.469,0.645,0.543,2.555
+Decision tree (pruned),0.739,0.422,0.554,0.411,0.676,0.511,2.017
+XGBoost,0.782,0.512,0.314,0.479,0.53,0.503,2.79

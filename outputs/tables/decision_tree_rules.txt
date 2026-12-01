@@ -1,0 +1,25 @@
+|--- premium_class_share <= 0.348
+|   |--- brand_share <= 0.029
+|   |   |--- patients_log <= 2.917
+|   |   |   |--- weights: [303.813, 129.347] class: 0
+|   |   |--- patients_log >  2.917
+|   |   |   |--- weights: [364.313, 41.725] class: 0
+|   |--- brand_share >  0.029
+|   |   |--- avg_days_supply <= 48.330
+|   |   |   |--- weights: [67.733, 108.485] class: 1
+|   |   |--- avg_days_supply >  48.330
+|   |   |   |--- patients_log <= 4.197
+|   |   |   |   |--- weights: [551.730, 396.387] class: 0
+|   |   |   |--- patients_log >  4.197
+|   |   |   |   |--- weights: [40.114, 2.086] class: 0
+|--- premium_class_share >  0.348
+|   |--- brand_share <= 0.012
+|   |   |--- weights: [51.293, 8.345] class: 0
+|   |--- brand_share >  0.012
+|   |   |--- new_rx_share <= 0.281
+|   |   |   |--- avg_days_supply <= 44.826
+|   |   |   |   |--- weights: [44.060, 156.468] class: 1
+|   |   |   |--- avg_days_supply >  44.826
+|   |   |   |   |--- weights: [299.868, 448.543] class: 1
+|   |   |--- new_rx_share >  0.281
+|   |   |   |--- weights: [127.575, 559.114] class: 1
