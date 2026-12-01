@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Generated data (regenerate with: python run_pipeline.py)
+data/raw/
+data/processed/
+
+# Models
+models/*.joblib
+models/*.json
+
+# Power BI temp / OS files
+*.pbix.bak
+.DS_Store
+Thumbs.db
+desktop.ini
