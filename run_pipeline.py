@@ -1,4 +1,4 @@
-"""Run the full pipeline end to end: data -> features -> segments -> propensity -> Power BI."""
+"""Run the full pipeline end to end: data -> features -> segments -> propensity -> Power BI project."""
 import sys
 import time
 from pathlib import Path
@@ -10,13 +10,15 @@ import features  # noqa: E402
 import clustering  # noqa: E402
 import propensity  # noqa: E402
 import powerbi_export  # noqa: E402
+import build_powerbi_project  # noqa: E402
 
 STEPS = [
-    ("1/5 Generate synthetic transactions", generate_data.main),
-    ("2/5 Build prescriber features", features.main),
-    ("3/5 Segment prescribers", clustering.main),
-    ("4/5 Train propensity models", propensity.main),
-    ("5/5 Export Power BI tables", powerbi_export.main),
+    ("1/6 Generate synthetic transactions", generate_data.main),
+    ("2/6 Build prescriber features", features.main),
+    ("3/6 Segment prescribers", clustering.main),
+    ("4/6 Train propensity models", propensity.main),
+    ("5/6 Export Power BI tables", powerbi_export.main),
+    ("6/6 Build Power BI project (.pbip)", build_powerbi_project.main),
 ]
 
 if __name__ == "__main__":

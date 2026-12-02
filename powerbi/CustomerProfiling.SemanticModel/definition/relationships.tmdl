@@ -1,0 +1,7 @@
+relationship 730416cf-36de-58d2-af3d-7e29ea0c6458
+	fromColumn: 'prescribers'.'territory_id'
+	toColumn: 'territories'.'territory_id'
+
+relationship 98da3a33-2e83-5451-81d2-695622d4c36a
+	fromColumn: 'monthly_share'.'territory_id'
+	toColumn: 'territories'.'territory_id'

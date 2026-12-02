@@ -13,8 +13,12 @@ data/processed/
 models/*.joblib
 models/*.json
 
-# Power BI temp / OS files
+# Power BI: local cache and per-user settings inside the .pbip project folders
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
 *.pbix.bak
+
+# OS files
 .DS_Store
 Thumbs.db
 desktop.ini

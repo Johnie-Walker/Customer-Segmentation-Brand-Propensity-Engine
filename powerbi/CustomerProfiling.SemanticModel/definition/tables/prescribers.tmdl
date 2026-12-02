@@ -1,0 +1,260 @@
+table 'prescribers'
+	lineageTag: 6d75345f-b3e2-5490-aee4-16b6f00367f7
+
+	column 'prescriber_id'
+		dataType: string
+		isKey
+		lineageTag: d868721e-5384-538c-af74-faaabe128e36
+		summarizeBy: none
+		sourceColumn: prescriber_id
+
+		annotation SummarizationSetBy = User
+
+	column 'specialty'
+		dataType: string
+		lineageTag: 52c944f6-f27c-54e4-9abb-93509c8c8804
+		summarizeBy: none
+		sourceColumn: specialty
+
+		annotation SummarizationSetBy = User
+
+	column 'practice_setting'
+		dataType: string
+		lineageTag: 525f6ede-5a65-5a56-8973-16dbeca24d8c
+		summarizeBy: none
+		sourceColumn: practice_setting
+
+		annotation SummarizationSetBy = User
+
+	column 'years_in_practice'
+		dataType: int64
+		lineageTag: 1ff69db9-9ffc-5563-a2c7-24781bace311
+		summarizeBy: none
+		sourceColumn: years_in_practice
+
+		annotation SummarizationSetBy = User
+
+	column 'territory_id'
+		dataType: string
+		isHidden
+		lineageTag: b77e3575-2fdb-5501-8cce-81cc12e997ce
+		summarizeBy: none
+		sourceColumn: territory_id
+
+		annotation SummarizationSetBy = User
+
+	column 'segment_name'
+		dataType: string
+		lineageTag: 3e19f622-2099-592d-9319-d62e08d7c415
+		summarizeBy: none
+		sourceColumn: segment_name
+		sortByColumn: 'segment_order'
+
+		annotation SummarizationSetBy = User
+
+	column 'segment_order'
+		dataType: int64
+		isHidden
+		lineageTag: abaf4ce5-a0ca-560e-ad70-a794654c226a
+		summarizeBy: none
+		sourceColumn: segment_order
+
+		annotation SummarizationSetBy = User
+
+	column 'rx_volume'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 511aa6c5-4368-58ca-ae05-d4ded483862e
+		summarizeBy: sum
+		sourceColumn: rx_volume
+
+		annotation SummarizationSetBy = User
+
+	column 'unique_patients'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 790b3db0-cfbf-53b9-89da-a24fa84b667a
+		summarizeBy: sum
+		sourceColumn: unique_patients
+
+		annotation SummarizationSetBy = User
+
+	column 'brand_share'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 367228fd-f561-5a70-9c1f-ecf80ab1842b
+		summarizeBy: none
+		sourceColumn: brand_share
+
+		annotation SummarizationSetBy = User
+
+	column 'generic_share'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 112febca-a37b-5263-b129-b31d92dc3cfc
+		summarizeBy: none
+		sourceColumn: generic_share
+
+		annotation SummarizationSetBy = User
+
+	column 'premium_class_share'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 0a6d648d-ef7a-5f2e-816c-d1a262b30562
+		summarizeBy: none
+		sourceColumn: premium_class_share
+
+		annotation SummarizationSetBy = User
+
+	column 'new_rx_share'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 53a77d6a-0cf8-5331-b402-a9c4ef69e2f3
+		summarizeBy: none
+		sourceColumn: new_rx_share
+
+		annotation SummarizationSetBy = User
+
+	column 'net_sales_gbp'
+		dataType: double
+		formatString: £#,0
+		lineageTag: ae60fa6e-b9e9-5cd5-93ac-f27f764fd2d9
+		summarizeBy: sum
+		sourceColumn: net_sales_gbp
+
+		annotation SummarizationSetBy = User
+
+	column 'switched_actual'
+		dataType: double
+		formatString: 0
+		lineageTag: f21de8a2-ce03-5857-8dd8-0bf5f6fb0f77
+		summarizeBy: none
+		sourceColumn: switched_actual
+
+		annotation SummarizationSetBy = User
+
+	column 'model_eligible'
+		dataType: boolean
+		lineageTag: 3767b1fb-f848-5534-8ee9-a198c147fb7b
+		summarizeBy: none
+		sourceColumn: model_eligible
+
+		annotation SummarizationSetBy = User
+
+	column 'propensity'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ca7ea6b1-8620-5ebb-827e-2fa6b3a88317
+		summarizeBy: none
+		sourceColumn: propensity
+
+		annotation SummarizationSetBy = User
+
+	column 'propensity_decile'
+		dataType: int64
+		lineageTag: 77ba1bfe-81ca-50d9-a1cb-b0d47a750f2b
+		summarizeBy: none
+		sourceColumn: propensity_decile
+
+		annotation SummarizationSetBy = User
+
+	column 'propensity_band'
+		dataType: string
+		lineageTag: 6593b5b3-e107-55ea-b531-4372b130db84
+		summarizeBy: none
+		sourceColumn: propensity_band
+		sortByColumn: 'propensity_band_order'
+
+		annotation SummarizationSetBy = User
+
+	column 'propensity_band_order'
+		dataType: int64
+		isHidden
+		lineageTag: 02b33b92-a57f-5c29-9b48-a7900dbab50d
+		summarizeBy: none
+		sourceColumn: propensity_band_order
+
+		annotation SummarizationSetBy = User
+
+	column 'value_decile'
+		dataType: int64
+		lineageTag: b302f2cb-fe90-5e52-8cab-ced022f2d49e
+		summarizeBy: none
+		sourceColumn: value_decile
+
+		annotation SummarizationSetBy = User
+
+	column 'value_band'
+		dataType: string
+		lineageTag: eca3ddf9-76ed-5754-a278-0464c216351a
+		summarizeBy: none
+		sourceColumn: value_band
+		sortByColumn: 'value_band_order'
+
+		annotation SummarizationSetBy = User
+
+	column 'value_band_order'
+		dataType: int64
+		isHidden
+		lineageTag: c7bb3601-10e4-5398-8ef5-65910213a7a7
+		summarizeBy: none
+		sourceColumn: value_band_order
+
+		annotation SummarizationSetBy = User
+
+	column 'call_priority'
+		dataType: string
+		lineageTag: ee021e45-392d-59d2-b59a-5fdf1536c9b8
+		summarizeBy: none
+		sourceColumn: call_priority
+
+		annotation SummarizationSetBy = User
+
+	column 'recommended_channel'
+		dataType: string
+		lineageTag: 46492d1c-880b-5828-b412-03dfea9b897d
+		summarizeBy: none
+		sourceColumn: recommended_channel
+
+		annotation SummarizationSetBy = User
+
+	column 'rep_calls_12m'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 82b8eb45-1700-570d-87a0-7c4893951eb9
+		summarizeBy: sum
+		sourceColumn: rep_calls_12m
+
+		annotation SummarizationSetBy = User
+
+	column 'recommended_calls_12m'
+		dataType: int64
+		formatString: #,0
+		lineageTag: b99999fb-0f95-5521-8dd4-f5c26e71b821
+		summarizeBy: sum
+		sourceColumn: recommended_calls_12m
+
+		annotation SummarizationSetBy = User
+
+	column 'call_gap'
+		dataType: int64
+		formatString: +#,0;-#,0;0
+		lineageTag: c5520dc0-8819-5737-8408-dcbe76b1f812
+		summarizeBy: sum
+		sourceColumn: call_gap
+
+		annotation SummarizationSetBy = User
+
+	partition 'prescribers' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "prescribers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Dropped = Table.RemoveColumns(Promoted, {"territory", "region", "country"}),
+				    Blanks = Table.ReplaceValue(Dropped, "", null, Replacer.ReplaceValue, {"switched_actual"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"prescriber_id", type text}, {"specialty", type text}, {"practice_setting", type text}, {"years_in_practice", Int64.Type}, {"territory_id", type text}, {"segment_name", type text}, {"segment_order", Int64.Type}, {"rx_volume", Int64.Type}, {"unique_patients", Int64.Type}, {"brand_share", type number}, {"generic_share", type number}, {"premium_class_share", type number}, {"new_rx_share", type number}, {"net_sales_gbp", type number}, {"switched_actual", type number}, {"model_eligible", type logical}, {"propensity", type number}, {"propensity_decile", Int64.Type}, {"propensity_band", type text}, {"propensity_band_order", Int64.Type}, {"value_decile", Int64.Type}, {"value_band", type text}, {"value_band_order", Int64.Type}, {"call_priority", type text}, {"recommended_channel", type text}, {"rep_calls_12m", Int64.Type}, {"recommended_calls_12m", Int64.Type}, {"call_gap", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

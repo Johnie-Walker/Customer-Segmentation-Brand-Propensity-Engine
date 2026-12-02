@@ -1,0 +1,65 @@
+table 'monthly_share'
+	lineageTag: a63c64fc-c933-5657-9473-c96b89f44506
+
+	column 'territory_id'
+		dataType: string
+		isHidden
+		lineageTag: 1e0b3b3e-2786-528d-8ca8-7a8e9ab40b34
+		summarizeBy: none
+		sourceColumn: territory_id
+
+		annotation SummarizationSetBy = User
+
+	column 'month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 2d97ab11-78a9-502b-acd5-6ae90ae1fb7e
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column 'product'
+		dataType: string
+		lineageTag: 9474ecaf-5f8e-5e87-934f-76bdf4d0cc2c
+		summarizeBy: none
+		sourceColumn: product
+
+		annotation SummarizationSetBy = User
+
+	column 'drug_class'
+		dataType: string
+		lineageTag: 867cfe1f-cf52-5750-85c8-ed63d236f0c4
+		summarizeBy: none
+		sourceColumn: drug_class
+
+		annotation SummarizationSetBy = User
+
+	column 'scripts'
+		dataType: int64
+		formatString: #,0
+		lineageTag: be9906fd-c709-5c7b-888d-59cf548eb7e6
+		summarizeBy: sum
+		sourceColumn: scripts
+
+		annotation SummarizationSetBy = User
+
+	column 'window'
+		dataType: string
+		lineageTag: b07104eb-6b3a-5e58-9380-d8ae9c1e3f3b
+		summarizeBy: none
+		sourceColumn: window
+
+		annotation SummarizationSetBy = User
+
+	partition 'monthly_share' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "monthly_share.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"territory_id", type text}, {"month", type date}, {"product", type text}, {"drug_class", type text}, {"scripts", Int64.Type}, {"window", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,67 @@
+table 'territories'
+	lineageTag: 9d84cd56-fd81-57f6-8fdc-f97ececef271
+
+	column 'territory_id'
+		dataType: string
+		isKey
+		lineageTag: 19e6f167-15f6-509a-96e2-5e5ba6bf8c9b
+		summarizeBy: none
+		sourceColumn: territory_id
+
+		annotation SummarizationSetBy = User
+
+	column 'territory'
+		dataType: string
+		lineageTag: 226797a8-ca5d-5fb7-aaa3-758d8deb5927
+		summarizeBy: none
+		sourceColumn: territory
+
+		annotation SummarizationSetBy = User
+
+	column 'region'
+		dataType: string
+		dataCategory: StateOrProvince
+		lineageTag: 1add0da3-c282-59a7-913c-4da0b88c491b
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column 'country'
+		dataType: string
+		dataCategory: Country
+		lineageTag: 06f0aa15-b934-5b18-a281-909e2d9b6181
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = User
+
+	column 'latitude'
+		dataType: double
+		dataCategory: Latitude
+		lineageTag: 0f2195e2-e8ce-5902-b3c6-141e6c00ccf0
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = User
+
+	column 'longitude'
+		dataType: double
+		dataCategory: Longitude
+		lineageTag: 5f347b0a-147e-54bf-bf4b-dc3eb73f3184
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = User
+
+	partition 'territories' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "territories.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"territory_id", type text}, {"territory", type text}, {"region", type text}, {"country", type text}, {"latitude", type number}, {"longitude", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

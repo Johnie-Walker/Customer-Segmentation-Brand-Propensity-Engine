@@ -1,0 +1,126 @@
+table 'Key Measures'
+	lineageTag: 879a2237-2d5d-5b02-ba5d-5253eaa4ded3
+
+	measure 'Prescribers' = COUNTROWS ( prescribers )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 85558d8c-c09f-5949-82d9-9e41fa55b943
+
+	measure 'Total Rx' = SUM ( prescribers[rx_volume] )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 83df0a0c-ca2a-5819-a0ee-ae2d3a026a94
+
+	measure 'Target Rx' = SUMX ( prescribers, prescribers[rx_volume] * prescribers[brand_share] )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 1f90fd71-78d6-5f12-82a8-48acdb4f1ee4
+
+	measure 'Brand Share' = DIVIDE ( [Target Rx], [Total Rx] )
+		formatString: 0.0%
+		displayFolder: Brand
+		lineageTag: 1d2816f5-2e3f-52cf-b203-78849e11a0ff
+
+	measure 'Net Sales' = SUM ( prescribers[net_sales_gbp] )
+		formatString: £#,0
+		displayFolder: Volume
+		lineageTag: 0b12ff69-8785-5b2a-a336-ede28deec6cc
+
+	measure 'Avg Rx Volume' = AVERAGE ( prescribers[rx_volume] )
+		formatString: #,0
+		displayFolder: Profiling
+		lineageTag: 4d0d39ff-4cf9-5c88-8c45-7a218343d99d
+
+	measure 'Avg Brand Share' = AVERAGE ( prescribers[brand_share] )
+		formatString: 0.0%
+		displayFolder: Profiling
+		lineageTag: 6bc204bf-0ced-555d-8670-1bb1e8f7995e
+
+	measure 'Avg Propensity' = AVERAGE ( prescribers[propensity] )
+		formatString: 0.0%
+		displayFolder: Propensity
+		lineageTag: 1bb2356f-54a6-572c-976f-b13ab380ff4b
+
+	measure 'Expected Switchers' = SUM ( prescribers[propensity] )
+		formatString: #,0
+		displayFolder: Propensity
+		lineageTag: 3b952b93-edbc-55fe-844c-1aa9befdfe64
+
+	measure 'Actual Switch Rate' = AVERAGE ( prescribers[switched_actual] )
+		formatString: 0.0%
+		displayFolder: Propensity
+		lineageTag: 86e366a9-9f77-5df5-96ef-61c5d673582d
+
+	measure 'Tier 1 Prescribers' = CALCULATE ( [Prescribers], prescribers[call_priority] = "Tier 1" )
+		formatString: #,0
+		displayFolder: Call plan
+		lineageTag: ed57ae00-6607-5b9c-a1fd-3e49aac64c25
+
+	measure 'Tier 1 %' = DIVIDE ( [Tier 1 Prescribers], [Prescribers] )
+		formatString: 0.0%
+		displayFolder: Call plan
+		lineageTag: 665d7f7d-a7d3-593b-8d26-9959ea3f7158
+
+	measure 'Current Calls' = SUM ( prescribers[rep_calls_12m] )
+		formatString: #,0
+		displayFolder: Call plan
+		lineageTag: f2b0673f-93e2-5711-a1a6-4105a2e27898
+
+	measure 'Recommended Calls' = SUM ( prescribers[recommended_calls_12m] )
+		formatString: #,0
+		displayFolder: Call plan
+		lineageTag: 9444b01d-a9a3-59d3-bd6b-cf6c7521ca5a
+
+	measure 'Call Change %' = DIVIDE ( [Recommended Calls] - [Current Calls], [Current Calls] )
+		formatString: +0%;-0%;0%
+		displayFolder: Call plan
+		lineageTag: 0f3cd763-5367-569e-bb72-a304338e2a02
+
+	measure 'Share of Net Sales' = DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], ALL ( prescribers[call_priority] ) ) )
+		formatString: 0%
+		displayFolder: Call plan
+		lineageTag: 9e341973-b7ac-5e7f-985b-b54c0f8446c8
+
+	measure 'Share of Calls Today' = DIVIDE ( [Current Calls], CALCULATE ( [Current Calls], ALL ( prescribers[call_priority] ) ) )
+		formatString: 0%
+		displayFolder: Call plan
+		lineageTag: 3ab54459-8a76-575b-88ee-e054eeb586da
+
+	measure 'Share of Calls Plan' = DIVIDE ( [Recommended Calls], CALCULATE ( [Recommended Calls], ALL ( prescribers[call_priority] ) ) )
+		formatString: 0%
+		displayFolder: Call plan
+		lineageTag: 7c697fcc-c06d-53eb-8f12-cd03ec67c282
+
+	measure 'Latitude' = AVERAGE ( territories[latitude] )
+		formatString: 0.00
+		displayFolder: Map
+		lineageTag: dc35c392-0499-5165-9dc7-75426a010747
+
+	measure 'Longitude' = AVERAGE ( territories[longitude] )
+		formatString: 0.00
+		displayFolder: Map
+		lineageTag: edf1c971-bc9c-5421-b606-8df5a1049f5d
+
+	measure 'Glucora Share (monthly)' = DIVIDE ( CALCULATE ( SUM ( monthly_share[scripts] ), monthly_share[product] = "Glucora" ), CALCULATE ( SUM ( monthly_share[scripts] ), REMOVEFILTERS ( monthly_share[product], monthly_share[drug_class] ) ) )
+		formatString: 0.0%
+		displayFolder: Brand
+		lineageTag: 20b3977a-12f2-571e-97c0-34fe87a74226
+
+	column 'Measure Placeholder'
+		dataType: string
+		isHidden
+		lineageTag: 9a80a128-b881-572a-9173-203a979aba92
+		summarizeBy: none
+		sourceColumn: Measure Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Measure Placeholder" = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

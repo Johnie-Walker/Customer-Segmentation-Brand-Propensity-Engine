@@ -168,7 +168,8 @@ def main():
 
     print("Selecting k:")
     sel = select_k(X)
-    sel.to_csv(TABLES / "cluster_selection.csv", index=False)
+    # Rounded: multithreaded BLAS changes the last digits between runs.
+    sel.round(4).to_csv(TABLES / "cluster_selection.csv", index=False)
     plot_elbow_silhouette(sel)
     merges = plot_dendrogram(X)
     merges.round(2).to_csv(TABLES / "dendrogram_merge_distances.csv", index=False)

@@ -46,6 +46,23 @@ TIER_ACTION = {
 }
 
 
+def largest_remainder(shares, total):
+    """Round to integers that sum exactly to `total` (Hamilton / largest-remainder method).
+
+    Rounding each prescriber independently drifts: 1.18 calls -> 1 for 2,700 Tier 4
+    prescribers loses ~480 calls. Here everyone gets the floor, then the leftover calls
+    go to the largest fractional parts, so the plan is exactly capacity-neutral.
+    """
+    shares = np.asarray(shares, dtype=float)
+    base = np.floor(shares).astype(int)
+    leftover = int(total - base.sum())
+    if leftover > 0:
+        # Stable sort: ties broken by row order, so results are deterministic.
+        order = np.argsort(-(shares - base), kind="stable")[:leftover]
+        base[order] += 1
+    return base
+
+
 def band(decile):
     return BANDS.get(int(decile), "Low")
 
@@ -69,8 +86,8 @@ def build():
 
     # Capacity-neutral call plan: same total calls, re-weighted by tier.
     w = p["call_priority"].map(TIER_WEIGHT)
-    total_calls = p["rep_calls_12m"].sum()
-    p["recommended_calls_12m"] = np.round(total_calls * w / w.sum()).astype(int)
+    total_calls = int(p["rep_calls_12m"].sum())
+    p["recommended_calls_12m"] = largest_remainder(total_calls * w / w.sum(), total_calls)
     p["call_gap"] = p["recommended_calls_12m"] - p["rep_calls_12m"]
 
     # Numeric sort keys: Power BI otherwise sorts "High/Low/Medium" alphabetically.
